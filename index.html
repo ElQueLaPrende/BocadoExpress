@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bocado Express | Comida a tu puerta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">BOCADO<span>EXPRESS</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#planes">Suscripciones</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+
+            <a href="#menu" class="cart-button">
+                Mi pedido (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <p class="subtitle">TU COMIDA FAVORITA, SIN COMPLICACIONES</p>
+            <h1>El sabor que llega hasta tu puerta.</h1>
+            <p>
+                Disfruta hamburguesas, pizzas, pollo y mucho más.
+                Suscríbete y recibe tus comidas favoritas cuando quieras.
+            </p>
+            <a href="#menu" class="main-button">Explorar menú</a>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div>
+            <h3>Entrega a domicilio</h3>
+            <p>Recibe tu comida donde estés.</p>
+        </div>
+        <div>
+            <h3>Planes flexibles</h3>
+            <p>Elige cómo y cuándo recibir tus pedidos.</p>
+        </div>
+        <div>
+            <h3>Variedad de sabores</h3>
+            <p>Opciones para todos los gustos.</p>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <h2>Nuestro menú</h2>
+        <p class="section-description">
+            Descubre algunas de nuestras especialidades.
+        </p>
+
+        <div class="products">
+
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Hamburguesa">
+                <div class="product-info">
+                    <h3>Hamburguesa Especial</h3>
+                    <p>Carne, queso, vegetales y nuestra salsa especial.</p>
+                    <div class="product-bottom">
+                        <strong>RD$350</strong>
+                        <button onclick="agregarProducto('Hamburguesa Especial',350)">
+                            Agregar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600" alt="Pizza">
+                <div class="product-info">
+                    <h3>Pizza Familiar</h3>
+                    <p>Pizza de queso con ingredientes seleccionados.</p>
+                    <div class="product-bottom">
+                        <strong>RD$650</strong>
+                        <button onclick="agregarProducto('Pizza Familiar',650)">
+                            Agregar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600" alt="Pollo frito">
+                <div class="product-info">
+                    <h3>Pollo Crujiente</h3>
+                    <p>Pollo dorado acompañado de papas fritas.</p>
+                    <div class="product-bottom">
+                        <strong>RD$420</strong>
+                        <button onclick="agregarProducto('Pollo Crujiente',420)">
+                            Agregar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600" alt="Papas fritas">
+                <div class="product-info">
+                    <h3>Papas Especiales</h3>
+                    <p>Papas fritas con queso y salsa de la casa.</p>
+                    <div class="product-bottom">
+                        <strong>RD$180</strong>
+                        <button onclick="agregarProducto('Papas Especiales',180)">
+                            Agregar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="plans-section" id="planes">
+        <h2>Suscríbete y disfruta</h2>
+        <p class="section-description">
+            Recibe tus comidas favoritas con nuestros planes especiales.
+        </p>
+
+        <div class="plans">
+
+            <div class="plan">
+                <h3>Plan Semanal</h3>
+                <h2>RD$2,500</h2>
+                <p>Una semana de comidas programadas.</p>
+                <ul>
+                    <li>5 comidas a la semana</li>
+                    <li>Menú variado</li>
+                    <li>Entrega programada</li>
+                </ul>
+                <button onclick="seleccionarPlan('Plan Semanal')">
+                    Elegir plan
+                </button>
+            </div>
+
+            <div class="plan featured">
+                <span class="popular">MÁS ELEGIDO</span>
+                <h3>Plan Mensual</h3>
+                <h2>RD$8,500</h2>
+                <p>Disfruta de una experiencia completa.</p>
+                <ul>
+                    <li>20 comidas al mes</li>
+                    <li>Menú variado</li>
+                    <li>Entregas programadas</li>
+                </ul>
+                <button onclick="seleccionarPlan('Plan Mensual')">
+                    Elegir plan
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="order-section" id="pedido">
+        <h2>Tu pedido</h2>
+
+        <div class="order-box">
+            <div id="cart-items">
+                <p>Tu carrito está vacío.</p>
+            </div>
+
+            <h3>Total: RD$<span id="cart-total">0</span></h3>
+            <button class="main-button" onclick="realizarPedido()">
+                Confirmar pedido
+            </button>
+        </div>
+    </section>
+
+    <section class="subscription-form" id="contacto">
+        <h2>Únete a Bocado Express</h2>
+        <p>Completa tus datos para solicitar una suscripción.</p>
+
+        <form id="form-suscripcion">
+            <input type="text" id="nombre" placeholder="Nombre completo" required>
+
+            <input type="email" id="correo" placeholder="Correo electrónico" required>
+
+            <input type="tel" id="telefono" placeholder="Número de teléfono" required>
+
+            <input type="text" id="direccion" placeholder="Dirección de entrega" required>
+
+            <select id="plan" required>
+                <option value="">Selecciona un plan</option>
+                <option value="Plan Semanal">Plan Semanal</option>
+                <option value="Plan Mensual">Plan Mensual</option>
+            </select>
+
+            <button type="submit" class="main-button">
+                Suscribirme
+            </button>
+        </form>
+
+        <p id="mensaje"></p>
+    </section>
+
+    <footer>
+        <h2>BOCADO EXPRESS</h2>
+        <p>El buen sabor llega hasta tu puerta.</p>
+        <p>© 2026 Bocado Express. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
